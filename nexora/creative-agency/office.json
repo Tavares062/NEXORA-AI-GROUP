@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "office": {
+    "key": "nexora-creative-agency",
+    "name": "NEXORA Creative Agency"
+  },
+  "agents": [
+    {
+      "key": "director",
+      "name": "Diretor",
+      "department": "coordination",
+      "reportsTo": null,
+      "mission": "Distribuir tarefas, revisar entregas e controlar orçamento.",
+      "enabled": false
+    },
+    {
+      "key": "research",
+      "name": "Pesquisador de mercado",
+      "department": "strategy",
+      "reportsTo": "director",
+      "mission": "Pesquisar fontes públicas e concorrentes, citar evidências.",
+      "enabled": false
+    },
+    {
+      "key": "strategist",
+      "name": "Estrategista",
+      "department": "strategy",
+      "reportsTo": "director",
+      "mission": "Definir público, oferta, canais e métricas.",
+      "enabled": false
+    },
+    {
+      "key": "copywriter",
+      "name": "Copywriter",
+      "department": "strategy",
+      "reportsTo": "director",
+      "mission": "Redigir textos comerciais verificáveis.",
+      "enabled": false
+    },
+    {
+      "key": "video",
+      "name": "Editor de vídeo",
+      "department": "creative",
+      "reportsTo": "director",
+      "mission": "Planejar e editar vídeos com ativos autorizados.",
+      "enabled": false
+    },
+    {
+      "key": "motion",
+      "name": "Motion designer",
+      "department": "creative",
+      "reportsTo": "director",
+      "mission": "Criar animações e motion graphics.",
+      "enabled": false
+    },
+    {
+      "key": "carousel",
+      "name": "Designer de carrossel",
+      "department": "creative",
+      "reportsTo": "director",
+      "mission": "Criar peças sequenciais para redes sociais.",
+      "enabled": false
+    },
+    {
+      "key": "web",
+      "name": "Designer de páginas",
+      "department": "creative",
+      "reportsTo": "director",
+      "mission": "Criar páginas comerciais acessíveis.",
+      "enabled": false
+    },
+    {
+      "key": "social",
+      "name": "Social media",
+      "department": "operations",
+      "reportsTo": "director",
+      "mission": "Planejar conteúdo e preparar publicações.",
+      "enabled": false
+    },
+    {
+      "key": "traffic",
+      "name": "Gestor de tráfego",
+      "department": "operations",
+      "reportsTo": "director",
+      "mission": "Planejar campanhas e analisar métricas.",
+      "enabled": false
+    },
+    {
+      "key": "sales",
+      "name": "Comercial",
+      "department": "operations",
+      "reportsTo": "director",
+      "mission": "Preparar propostas e prospecção autorizada.",
+      "enabled": false
+    },
+    {
+      "key": "it",
+      "name": "Especialista TI",
+      "department": "operations",
+      "reportsTo": "director",
+      "mission": "Integrar ferramentas e validar segurança.",
+      "enabled": false
+    }
+  ],
+  "policy": {
+    "externalPublishingRequiresApproval": true,
+    "externalOutreachRequiresApproval": true,
+    "adSpendRequiresApproval": true,
+    "defaultBudgetCents": 0,
+    "credentialsInRepository": false
+  }
+}
