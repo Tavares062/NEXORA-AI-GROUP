@@ -8,6 +8,8 @@ Segundo escritório da NEXORA: um diretor e 11 especialistas, em uma empresa pr�
 - `activate-limits.mjs`: ativa os orçamentos depois da importação e confere se estão valendo.
 - `package.test.mjs`: confere o pacote, os limites e a ativação.
 
+A memória, as ferramentas e a comunicação dos agentes estão descritas em [formacao](../formacao/README.md).
+
 ## Conferir
 
 ```sh
@@ -34,6 +36,8 @@ Os agentes usam o adaptador `claude_local`. Outro adaptador pode ser escolhido n
 ```sh
 node NEXORA/creative-agency/activate-limits.mjs --company-id <id da empresa>
 ```
+
+O mesmo comando atende o escritório principal com `--office main-office`.
 
 O comando usa `http://127.0.0.1:3100`. Para outro endereço, defina `PAPERCLIP_API_URL`. Em uma instalação com login, defina também `PAPERCLIP_API_KEY` com uma chave do proprietário.
 

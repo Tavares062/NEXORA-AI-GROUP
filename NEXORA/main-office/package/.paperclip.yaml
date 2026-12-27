@@ -1,0 +1,110 @@
+# Configuração do Paperclip para o escritório principal.
+# Orçamentos em centavos de dólar por mês. A importação não os ativa: rode
+# creative-agency/activate-limits.mjs com --office main-office depois de importar.
+# O adaptador pode ser trocado na importação. Nenhuma credencial fica neste arquivo.
+schema: paperclip/v1
+company:
+  requireBoardApprovalForNewAgents: true
+agents:
+  dev:
+    budgetMonthlyCents: 500
+    role: engineer
+    capabilities: "Definir estruturas de dados e código verificável."
+    adapter:
+      type: claude_local
+      config:
+        maxTurnsPerRun: 40
+        timeoutSec: 1800
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
+    permissions:
+      canCreateAgents: false
+    metadata:
+      nexoraOffice: nexora-main-office
+      nexoraAgentKey: dev
+  ux:
+    budgetMonthlyCents: 500
+    role: designer
+    capabilities: "Garantir contraste, hierarquia e leitura no celular."
+    adapter:
+      type: claude_local
+      config:
+        maxTurnsPerRun: 40
+        timeoutSec: 1800
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
+    permissions:
+      canCreateAgents: false
+    metadata:
+      nexoraOffice: nexora-main-office
+      nexoraAgentKey: ux
+  com:
+    budgetMonthlyCents: 500
+    role: general
+    capabilities: "Organizar campanhas com origem e métrica claras."
+    adapter:
+      type: claude_local
+      config:
+        maxTurnsPerRun: 40
+        timeoutSec: 1800
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
+    permissions:
+      canCreateAgents: false
+    metadata:
+      nexoraOffice: nexora-main-office
+      nexoraAgentKey: com
+  fin:
+    budgetMonthlyCents: 500
+    role: general
+    capabilities: "Calcular custos, preços e pontos de equilíbrio."
+    adapter:
+      type: claude_local
+      config:
+        maxTurnsPerRun: 40
+        timeoutSec: 1800
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
+    permissions:
+      canCreateAgents: false
+    metadata:
+      nexoraOffice: nexora-main-office
+      nexoraAgentKey: fin
+  qa:
+    budgetMonthlyCents: 500
+    role: qa
+    capabilities: "Testar entregas e registrar evidências."
+    adapter:
+      type: claude_local
+      config:
+        maxTurnsPerRun: 40
+        timeoutSec: 1800
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
+    permissions:
+      canCreateAgents: false
+    metadata:
+      nexoraOffice: nexora-main-office
+      nexoraAgentKey: qa
+  lab:
+    budgetMonthlyCents: 500
+    role: researcher
+    capabilities: "Priorizar ideias e desenhar testes gratuitos."
+    adapter:
+      type: claude_local
+      config:
+        maxTurnsPerRun: 40
+        timeoutSec: 1800
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
+    permissions:
+      canCreateAgents: false
+    metadata:
+      nexoraOffice: nexora-main-office
+      nexoraAgentKey: lab

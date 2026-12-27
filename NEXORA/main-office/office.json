@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "office": {
+    "key": "nexora-main-office",
+    "name": "NEXORA AI GROUP"
+  },
+  "agents": [
+    {
+      "key": "dev",
+      "name": "Desenvolvimento",
+      "department": "DEV",
+      "reportsTo": null,
+      "mission": "Definir estruturas de dados e código verificável.",
+      "enabled": false
+    },
+    {
+      "key": "ux",
+      "name": "Design",
+      "department": "UX",
+      "reportsTo": null,
+      "mission": "Garantir contraste, hierarquia e leitura no celular.",
+      "enabled": false
+    },
+    {
+      "key": "com",
+      "name": "Comercial e Marketing",
+      "department": "COM",
+      "reportsTo": null,
+      "mission": "Organizar campanhas com origem e métrica claras.",
+      "enabled": false
+    },
+    {
+      "key": "fin",
+      "name": "Financeiro",
+      "department": "FIN",
+      "reportsTo": null,
+      "mission": "Calcular custos, preços e pontos de equilíbrio.",
+      "enabled": false
+    },
+    {
+      "key": "qa",
+      "name": "Qualidade e Segurança",
+      "department": "QA",
+      "reportsTo": null,
+      "mission": "Testar entregas e registrar evidências.",
+      "enabled": false
+    },
+    {
+      "key": "lab",
+      "name": "Inovação",
+      "department": "LAB",
+      "reportsTo": null,
+      "mission": "Priorizar ideias e desenhar testes gratuitos.",
+      "enabled": false
+    }
+  ],
+  "policy": {
+    "externalPublishingRequiresApproval": true,
+    "externalOutreachRequiresApproval": true,
+    "adSpendRequiresApproval": true,
+    "defaultBudgetCents": 500,
+    "companyBudgetCents": 3000,
+    "credentialsInRepository": false
+  }
+}

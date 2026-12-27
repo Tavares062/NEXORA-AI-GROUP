@@ -30,10 +30,11 @@ export async function activateLimits({ request, companyId, companyBudgetCents })
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { values } = parseArgs({ options: { "company-id": { type: "string" } } });
+  const { values } = parseArgs({ options: { "company-id": { type: "string" }, office: { type: "string", default: "creative-agency" } } });
   const companyId = values["company-id"];
   if (!companyId) throw new Error("Informe --company-id <id da empresa>");
-  const office = JSON.parse(await readFile(new URL("./office.json", import.meta.url), "utf8"));
+  if (!["creative-agency", "main-office"].includes(values.office)) throw new Error("Use --office creative-agency ou --office main-office");
+  const office = JSON.parse(await readFile(new URL(`../${values.office}/office.json`, import.meta.url), "utf8"));
   const base = (process.env.PAPERCLIP_API_URL ?? "http://127.0.0.1:3100").replace(/\/+(api\/*)?$/, "");
   const key = process.env.PAPERCLIP_API_KEY;
   const request = async (method, path, body) => {

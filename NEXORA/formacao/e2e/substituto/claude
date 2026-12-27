@@ -1,0 +1,73 @@
+#!/usr/bin/env node
+// Faz o papel do Claude Code no teste de instalação, sem usar IA. O servidor o chama
+// como chamaria o programa real. O que ele lê, grava e pede é real: instruções,
+// habilidades, memória, tarefas e documentos. Só o raciocínio é fixo.
+import { spawnSync } from "node:child_process";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+
+if (process.argv.includes("--version")) { console.log("99.0.0 (agente substituto da NEXORA)"); process.exit(0); }
+const opcao = (nome) => (process.argv.includes(nome) ? process.argv[process.argv.indexOf(nome) + 1] : null);
+readFileSync(0, "utf8");
+const { PAPERCLIP_API_URL, PAPERCLIP_API_KEY, PAPERCLIP_RUN_ID, PAPERCLIP_TASK_ID, AGENT_HOME } = process.env;
+const emitir = (evento) => console.log(JSON.stringify(evento));
+const sessao = PAPERCLIP_RUN_ID;
+emitir({ type: "system", subtype: "init", session_id: sessao, model: "substituto-sem-ia" });
+
+const api = async (metodo, caminho, corpo) => {
+  const resposta = await fetch(`${PAPERCLIP_API_URL.replace(/\/+(api\/*)?$/, "")}/api${caminho}`, { method: metodo,
+    headers: { authorization: `Bearer ${PAPERCLIP_API_KEY}`, "x-paperclip-run-id": PAPERCLIP_RUN_ID, "content-type": "application/json" }, body: corpo && JSON.stringify(corpo) });
+  if (!resposta.ok) throw new Error(`${metodo} ${caminho}: ${resposta.status} ${await resposta.text()}`);
+  return resposta.json();
+};
+const rodar = (script, args = [], entrada = "") => JSON.parse(spawnSync(process.execPath, [script, ...args], { input: entrada, encoding: "utf8" }).stdout);
+
+async function trabalhar() {
+  // Sem tarefa, é o servidor conferindo se o programa responde antes de liberar o agente.
+  if (!PAPERCLIP_TASK_ID) return "hello";
+  const tarefa = await api("GET", `/issues/${PAPERCLIP_TASK_ID}`);
+  const roteiro = JSON.parse(/```json\n([\s\S]*?)\n```/.exec(tarefa.description)[1]);
+  const pasta = path.join(opcao("--add-dir"), ".claude", "skills");
+  const habilidades = readdirSync(pasta);
+  const comuns = Object.fromEntries(["memoria-individual", "comunicacao-entre-agentes"].map((nome) => [nome, habilidades.find((h) => h.includes(nome))]));
+  const ferramentas = habilidades.filter((nome) => existsSync(path.join(pasta, nome, "scripts/ferramenta.mjs")));
+  const memoria = (...args) => rodar(path.join(pasta, comuns["memoria-individual"], "scripts/memoria.mjs"), args);
+  const pedir = (pedido) => rodar(path.join(pasta, comuns["comunicacao-entre-agentes"], "scripts/pedir.mjs"), [], JSON.stringify(pedido));
+  const eu = await api("GET", "/agents/me");
+
+  const feito = (await api("GET", `/issues/${tarefa.id}/documents`)).some((documento) => documento.key === "pedido");
+  const relatorio = {
+    agente: eu.name, cargo: eu.title, execucao: PAPERCLIP_RUN_ID, 
+    // Em uma sessão retomada o servidor não reenvia as instruções.
+    instrucoes: opcao("--append-system-prompt-file") && readFileSync(opcao("--append-system-prompt-file"), "utf8"),
+    formacao: readFileSync(path.join(AGENT_HOME, "MEMORY.md"), "utf8"), ferramentas,
+    lembrancasNoInicio: memoria("listar").itens.map((item) => item.texto),
+  };
+  if (roteiro.entrada) relatorio.resultado = rodar(path.join(pasta, ferramentas[0], "scripts/ferramenta.mjs"), [], JSON.stringify(roteiro.entrada));
+  if (roteiro.lembrar) relatorio.guardou = memoria("lembrar", roteiro.lembrar);
+  let esperando = false;
+  if (roteiro.pedir && !feito) {
+    relatorio.pedido = pedir(roteiro.pedir);
+    relatorio.pedidoRepetido = pedir(roteiro.pedir);
+    esperando = relatorio.pedido.estado === "ok";
+  } else if (roteiro.pedir) {
+    const { pedido } = JSON.parse((await api("GET", `/issues/${tarefa.id}/documents/pedido`)).body);
+    const { agente, resultado, pedidoCircular } = JSON.parse((await api("GET", `/issues/${pedido.tarefa.id}/documents/entrega`)).body);
+    relatorio.resposta = { agente, resultado, pedidoCircular };
+  }
+  // O pedido de volta a quem já espera precisa ser recusado.
+  if (roteiro.devolverPara) relatorio.pedidoCircular = pedir({ para: roteiro.devolverPara, titulo: "Pedido circular", pedido: "Não deve ser criado." });
+
+  const documento = esperando ? "pedido" : "entrega";
+  // O servidor troca \\n escrito por quebra de linha, o que estragaria o JSON.
+  const corpo = JSON.stringify(relatorio).replace(/\\(["\\/bfnrt])/g, (escape, letra) => (letra === "n" ? "\\u000a" : escape));
+  await api("PUT", `/issues/${tarefa.id}/documents/${documento}`, { title: documento, format: "markdown", body: corpo });
+  if (!esperando) await api("PATCH", `/issues/${tarefa.id}`, { status: "done", comment: `Entrega registrada por ${eu.name} no documento \`entrega\`.` });
+  return esperando ? "Aguardando a resposta do outro agente." : "Entrega registrada.";
+}
+
+let texto, falhou = false;
+try { texto = await trabalhar(); } catch (erro) { texto = String(erro.stack); falhou = true; }
+emitir({ type: "result", subtype: falhou ? "error_during_execution" : "success", is_error: falhou, session_id: sessao, result: texto, num_turns: 1,
+  total_cost_usd: 0, usage: { input_tokens: 0, cache_read_input_tokens: 0, cache_creation_input_tokens: 0, output_tokens: 0 } });
+process.exitCode = falhou ? 1 : 0;
