@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
 
 export function buildPlan(manifest) {
   assert.equal(manifest.schemaVersion, 1);
@@ -29,7 +30,7 @@ export function buildPlan(manifest) {
   return { mode: "preview-only", company: { name: manifest.office.name, description: "NEXORA Creative Agency", budgetMonthlyCents: 0 }, agents };
 }
 
-if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const manifest = JSON.parse(await readFile(new URL("./office.json", import.meta.url), "utf8"));
   console.log(JSON.stringify(buildPlan(manifest), null, 2));
 }
