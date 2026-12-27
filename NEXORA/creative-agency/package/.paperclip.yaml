@@ -1,124 +1,210 @@
 # Configuração do Paperclip para a Creative Agency.
+# Orçamentos em centavos de dólar por mês. A importação não os ativa: rode
+# activate-limits.mjs depois de importar.
 # O adaptador pode ser trocado na importação. Nenhuma credencial fica neste arquivo.
 schema: paperclip/v1
 company:
   requireBoardApprovalForNewAgents: true
 agents:
   director:
+    budgetMonthlyCents: 1000
     role: pm
     capabilities: "Distribuir tarefas, revisar entregas e controlar orçamento."
     adapter:
       type: claude_local
+      config:
+        maxTurnsPerRun: 40
+        timeoutSec: 1800
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
     permissions:
       canCreateAgents: false
     metadata:
       nexoraOffice: nexora-creative-agency
       nexoraAgentKey: director
   research:
+    budgetMonthlyCents: 500
     role: researcher
     capabilities: "Pesquisar fontes públicas e concorrentes, citar evidências."
     adapter:
       type: claude_local
+      config:
+        maxTurnsPerRun: 40
+        timeoutSec: 1800
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
     permissions:
       canCreateAgents: false
     metadata:
       nexoraOffice: nexora-creative-agency
       nexoraAgentKey: research
   strategist:
+    budgetMonthlyCents: 500
     role: pm
     capabilities: "Definir público, oferta, canais e métricas."
     adapter:
       type: claude_local
+      config:
+        maxTurnsPerRun: 40
+        timeoutSec: 1800
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
     permissions:
       canCreateAgents: false
     metadata:
       nexoraOffice: nexora-creative-agency
       nexoraAgentKey: strategist
   copywriter:
+    budgetMonthlyCents: 500
     role: general
     capabilities: "Redigir textos comerciais verificáveis."
     adapter:
       type: claude_local
+      config:
+        maxTurnsPerRun: 40
+        timeoutSec: 1800
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
     permissions:
       canCreateAgents: false
     metadata:
       nexoraOffice: nexora-creative-agency
       nexoraAgentKey: copywriter
   video:
+    budgetMonthlyCents: 500
     role: designer
     capabilities: "Planejar e editar vídeos com ativos autorizados."
     adapter:
       type: claude_local
+      config:
+        maxTurnsPerRun: 40
+        timeoutSec: 1800
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
     permissions:
       canCreateAgents: false
     metadata:
       nexoraOffice: nexora-creative-agency
       nexoraAgentKey: video
   motion:
+    budgetMonthlyCents: 500
     role: designer
     capabilities: "Criar animações e motion graphics."
     adapter:
       type: claude_local
+      config:
+        maxTurnsPerRun: 40
+        timeoutSec: 1800
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
     permissions:
       canCreateAgents: false
     metadata:
       nexoraOffice: nexora-creative-agency
       nexoraAgentKey: motion
   carousel:
+    budgetMonthlyCents: 500
     role: designer
     capabilities: "Criar peças sequenciais para redes sociais."
     adapter:
       type: claude_local
+      config:
+        maxTurnsPerRun: 40
+        timeoutSec: 1800
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
     permissions:
       canCreateAgents: false
     metadata:
       nexoraOffice: nexora-creative-agency
       nexoraAgentKey: carousel
   web:
+    budgetMonthlyCents: 500
     role: designer
     capabilities: "Criar páginas comerciais acessíveis."
     adapter:
       type: claude_local
+      config:
+        maxTurnsPerRun: 40
+        timeoutSec: 1800
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
     permissions:
       canCreateAgents: false
     metadata:
       nexoraOffice: nexora-creative-agency
       nexoraAgentKey: web
   social:
+    budgetMonthlyCents: 500
     role: general
     capabilities: "Planejar conteúdo e preparar publicações."
     adapter:
       type: claude_local
+      config:
+        maxTurnsPerRun: 40
+        timeoutSec: 1800
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
     permissions:
       canCreateAgents: false
     metadata:
       nexoraOffice: nexora-creative-agency
       nexoraAgentKey: social
   traffic:
+    budgetMonthlyCents: 500
     role: general
     capabilities: "Planejar campanhas e analisar métricas."
     adapter:
       type: claude_local
+      config:
+        maxTurnsPerRun: 40
+        timeoutSec: 1800
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
     permissions:
       canCreateAgents: false
     metadata:
       nexoraOffice: nexora-creative-agency
       nexoraAgentKey: traffic
   sales:
+    budgetMonthlyCents: 500
     role: general
     capabilities: "Preparar propostas e prospecção autorizada."
     adapter:
       type: claude_local
+      config:
+        maxTurnsPerRun: 40
+        timeoutSec: 1800
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
     permissions:
       canCreateAgents: false
     metadata:
       nexoraOffice: nexora-creative-agency
       nexoraAgentKey: sales
   it:
+    budgetMonthlyCents: 500
     role: engineer
     capabilities: "Integrar ferramentas e validar segurança."
     adapter:
       type: claude_local
+      config:
+        maxTurnsPerRun: 40
+        timeoutSec: 1800
+    runtime:
+      heartbeat:
+        maxConcurrentRuns: 1
     permissions:
       canCreateAgents: false
     metadata:

@@ -106,7 +106,9 @@
     "externalPublishingRequiresApproval": true,
     "externalOutreachRequiresApproval": true,
     "adSpendRequiresApproval": true,
-    "defaultBudgetCents": 0,
+    "defaultBudgetCents": 500,
+    "directorBudgetCents": 1000,
+    "companyBudgetCents": 5000,
     "credentialsInRepository": false
   }
 }

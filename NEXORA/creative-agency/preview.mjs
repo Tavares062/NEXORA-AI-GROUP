@@ -6,6 +6,11 @@ export function buildPlan(manifest) {
   assert.equal(manifest.schemaVersion, 1);
   assert.equal(manifest.office.key, "nexora-creative-agency");
   assert.equal(manifest.agents.length, 12);
+  // Paperclip reads a budget of 0 as "no limit", so every budget must be positive.
+  const { defaultBudgetCents, directorBudgetCents, companyBudgetCents } = manifest.policy;
+  for (const cents of [defaultBudgetCents, directorBudgetCents, companyBudgetCents]) {
+    assert.ok(Number.isInteger(cents) && cents > 0, "Budgets must be positive: 0 means no limit");
+  }
   const keys = new Set();
   const names = new Set();
   const agents = [];
@@ -20,14 +25,13 @@ export function buildPlan(manifest) {
     names.add(agent.name);
     agents.push({ key: agent.key, name: agent.name, title: agent.name,
       capabilities: agent.mission, managerKey: agent.reportsTo,
-      budgetMonthlyCents: 0, metadata: { nexoraOffice: manifest.office.key, nexoraAgentKey: agent.key },
+      budgetMonthlyCents: agent.key === "director" ? directorBudgetCents : defaultBudgetCents, metadata: { nexoraOffice: manifest.office.key, nexoraAgentKey: agent.key },
       activation: "blocked-pending-runtime-validation" });
   }
   assert.ok(keys.has("director"));
   for (const key of ["externalPublishingRequiresApproval","externalOutreachRequiresApproval","adSpendRequiresApproval"]) assert.equal(manifest.policy[key], true);
-  assert.equal(manifest.policy.defaultBudgetCents, 0);
   assert.equal(manifest.policy.credentialsInRepository, false);
-  return { mode: "preview-only", company: { name: manifest.office.name, description: "NEXORA Creative Agency", budgetMonthlyCents: 0 }, agents };
+  return { mode: "preview-only", company: { name: manifest.office.name, description: "NEXORA Creative Agency", budgetMonthlyCents: companyBudgetCents }, agents };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
