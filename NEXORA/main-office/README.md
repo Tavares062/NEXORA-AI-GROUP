@@ -8,7 +8,7 @@ Escritório principal da NEXORA: seis especialistas, em uma empresa própria do 
 ## Instalar
 
 ```sh
-pnpm paperclipai company import ./NEXORA/main-office/package --target new --dry-run
+npx paperclipai company import ./NEXORA/main-office/package --target new --dry-run
 ```
 
 Importe pela página **Import** das configurações da empresa, com os agentes pausados. **Antes de ativar qualquer agente**, ligue os limites:

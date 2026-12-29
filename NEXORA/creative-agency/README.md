@@ -22,7 +22,7 @@ node --test NEXORA/creative-agency/package.test.mjs
 Com o Paperclip ligado, veja antes o que será criado:
 
 ```sh
-pnpm paperclipai company import ./NEXORA/creative-agency/package --target new --dry-run
+npx paperclipai company import ./NEXORA/creative-agency/package --target new --dry-run
 ```
 
 Depois, importe pela página **Import** das configurações da empresa e mantenha marcada a opção "Start imported agents and routines paused". Os agentes chegam pausados e nada roda até você ativá-los.
